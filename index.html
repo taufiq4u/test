@@ -30,7 +30,7 @@
 document.getElementById('vitaedge-form').addEventListener('submit', async (e) => {
   e.preventDefault();
   const data = Object.fromEntries(new FormData(e.target));
-  await fetch('https://YOUR-N8N-URL/webhook/vitaedge', {
+  await fetch('https://taufiq.app.n8n.cloud/webhook-test/f94cac52-1bbb-43d9-b659-1f6e7d79a5ff', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(data)
