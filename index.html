@@ -1,0 +1,42 @@
+<html>
+    <head>
+        <title>My VitaEdge</title>
+    </head>
+    <body>
+
+<form id="vitaedge-form">
+  <input name="name" placeholder="Your name" required>
+  <input name="email" type="email" placeholder="Email" required>
+  <select name="goal">
+    <option>Immunity</option>
+    <option>Energy</option>
+    <option>Sleep</option>
+    <option>Weight Management</option>
+    <option>Gut Health</option>
+  </select>
+  <select name="lifestyle">
+    <option>Sedentary</option>
+    <option>Moderately Active</option>
+    <option>Very Active</option>
+  </select>
+  <select name="age">
+    <option>18–25</option><option>26–35</option>
+    <option>36–45</option><option>46–55</option><option>55+</option>
+  </select>
+  <button type="submit">Get my recommendation</button>
+</form>
+
+<script>
+document.getElementById('vitaedge-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const data = Object.fromEntries(new FormData(e.target));
+  await fetch('https://YOUR-N8N-URL/webhook/vitaedge', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data)
+  });
+  alert('Check your inbox — your personalised stack is on its way!');
+});
+</script>
+</body>
+</html>
